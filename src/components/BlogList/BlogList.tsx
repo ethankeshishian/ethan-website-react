@@ -23,13 +23,25 @@ export default function BlogList() {
           {posts.map((post) => (
             <li key={post.slug} className="blog-card-wrapper">
               <Link href={`/blog/${post.slug}`} className="blog-card">
-                <h3 className="blog-card-header">{post.title}</h3>
-                {(post.description ?? post.subtitle) && (
-                  <p className="blog-card-subtitle">{post.description ?? post.subtitle}</p>
-                )}
-                <time className="blog-card-date" dateTime={post.date}>
-                  {formatDate(post.date)}
-                </time>
+                {/* the post's link-preview card; desktop only (see BlogList.css) */}
+                <img
+                  className="blog-card-thumb"
+                  src={`/blog/${post.slug}/opengraph-image`}
+                  alt=""
+                  width={1200}
+                  height={630}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="blog-card-text">
+                  <h3 className="blog-card-header">{post.title}</h3>
+                  {(post.description ?? post.subtitle) && (
+                    <p className="blog-card-subtitle">{post.description ?? post.subtitle}</p>
+                  )}
+                  <time className="blog-card-date" dateTime={post.date}>
+                    {formatDate(post.date)}
+                  </time>
+                </div>
               </Link>
             </li>
           ))}

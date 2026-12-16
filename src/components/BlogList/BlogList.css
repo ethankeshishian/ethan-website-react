@@ -25,6 +25,15 @@
   border-radius: 40px;
   corner-shape: superellipse(2.2);
 }
+.blog-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.blog-card-thumb {
+  display: none;
+}
 .blog-card-wrapper:hover {
   transform: translateY(-12px);
   filter: var(--drop-shadow-s);
@@ -69,4 +78,23 @@
   color: var(--sub-text-color);
   font-weight: 300;
   text-align: center;
+}
+
+/* Desktop: the post's preview card sits left of the text, rounded like the card. */
+@media (min-width: 900px) {
+  .blog-card {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(24px, 3vw, 40px);
+  }
+  .blog-card-thumb {
+    display: block;
+    flex: none;
+    width: clamp(200px, 26vw, 280px);
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    border-radius: 40px;
+    corner-shape: superellipse(2.2);
+  }
 }
