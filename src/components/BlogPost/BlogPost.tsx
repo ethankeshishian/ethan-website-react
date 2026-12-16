@@ -48,7 +48,16 @@ export default function BlogPost({
           <time className="blog-post-date" dateTime={post.date}>
             {formatDate(post.date)}
           </time>
-          <hr className="blog-divider" />
+          {/* the post's link-preview card, as its cover; decorative (it repeats the title) */}
+          <img
+            className="blog-cover"
+            src={`/blog/${post.slug}/opengraph-image`}
+            alt=""
+            width={1200}
+            height={630}
+            fetchPriority="high"
+            decoding="async"
+          />
           <div className="blog-prose">{children}</div>
         </article>
       </div>
