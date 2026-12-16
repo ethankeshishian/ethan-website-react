@@ -73,6 +73,12 @@
   line-height: 1.7;
   margin: 0 0 1.2em;
 }
+/* Body copy is weight 300, where the browser's default "bolder" only reaches
+   400 and reads as plain text, so bold gets an explicit weight. */
+.blog-prose strong,
+.blog-prose b {
+  font-weight: 600;
+}
 .blog-prose h2 {
   color: var(--large-heading-color);
   font-size: clamp(22px, 3.5vw, 30px);
