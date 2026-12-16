@@ -22,6 +22,12 @@ export default async function Image({
 }) {
   const { slug } = await params;
   const post = getAllPosts({ includeDrafts: true }).find((p) => p.slug === slug);
+  // A post can ship its own finished 1200x630 card instead of the generated one.
+  if (post?.ogImage) {
+    return new Response(readFileSync(join(process.cwd(), "public", post.ogImage)), {
+      headers: { "Content-Type": "image/png" },
+    });
+  }
   const title = post?.title ?? "Ethan Keshishian";
   const date = post
     ? new Date(post.date + "T00:00:00").toLocaleDateString("en-US", {

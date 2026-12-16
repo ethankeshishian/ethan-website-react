@@ -9,6 +9,7 @@ export type PostMeta = {
   slug: string;
   title: string;
   subtitle?: string;
+  ogImage?: string; // path under public/, e.g. "/blog/og-foo.png"; replaces the generated card
   date: string; // "YYYY-MM-DD"
   draft: boolean;
 };
@@ -31,6 +32,7 @@ function readAll(): PostMeta[] {
       slug,
       title: String(data.title),
       subtitle: data.subtitle ? String(data.subtitle) : undefined,
+      ogImage: data.ogImage ? String(data.ogImage) : undefined,
       date: new Date(data.date).toISOString().slice(0, 10),
       draft: data.draft === true,
     } satisfies PostMeta;
