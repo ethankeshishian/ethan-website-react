@@ -41,13 +41,6 @@ export default function BlogPost({
           <Link href="/blog" className="blog-back">
             ← Back to blog
           </Link>
-          <h1 className="blog-title">{post.title}</h1>
-          {post.subtitle && (
-            <p className="blog-post-subtitle">{post.subtitle}</p>
-          )}
-          <time className="blog-post-date" dateTime={post.date}>
-            {formatDate(post.date)}
-          </time>
           {/* the post's link-preview card, as its cover; decorative (it repeats the title) */}
           <img
             className="blog-cover"
@@ -58,6 +51,13 @@ export default function BlogPost({
             fetchPriority="high"
             decoding="async"
           />
+          <h1 className="blog-title">{post.title}</h1>
+          {post.subtitle && (
+            <p className="blog-post-subtitle">{post.subtitle}</p>
+          )}
+          <time className="blog-post-date" dateTime={post.date}>
+            {formatDate(post.date)}
+          </time>
           <div className="blog-prose">{children}</div>
         </article>
       </div>
