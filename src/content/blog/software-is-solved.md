@@ -1,6 +1,7 @@
 ---
 title: "Software is solved"
 date: 2026-12-16
+description: "2026 marks the year we solved software."
 ogImage: "/blog/og-software-is-solved-dark.png"
 draft: false
 ---

@@ -20,7 +20,7 @@ export async function generateMetadata({
     (p) => p.slug === slug
   );
   if (!post) return {};
-  const description = post.subtitle ?? post.title;
+  const description = post.description ?? post.subtitle ?? post.title;
   return {
     title: post.title,
     description,

@@ -22,7 +22,7 @@ export default function BlogPost({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.subtitle ?? post.title,
+    description: post.description ?? post.subtitle ?? post.title,
     datePublished: post.date,
     dateModified: post.date,
     author: {

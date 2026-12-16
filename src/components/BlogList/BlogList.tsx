@@ -24,8 +24,8 @@ export default function BlogList() {
             <li key={post.slug} className="blog-card-wrapper">
               <Link href={`/blog/${post.slug}`} className="blog-card">
                 <h3 className="blog-card-header">{post.title}</h3>
-                {post.subtitle && (
-                  <p className="blog-card-subtitle">{post.subtitle}</p>
+                {(post.description ?? post.subtitle) && (
+                  <p className="blog-card-subtitle">{post.description ?? post.subtitle}</p>
                 )}
                 <time className="blog-card-date" dateTime={post.date}>
                   {formatDate(post.date)}
